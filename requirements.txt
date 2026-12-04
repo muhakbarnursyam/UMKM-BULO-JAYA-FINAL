@@ -1,0 +1,8 @@
+streamlit
+pandas
+pillow
+python-barcode
+# opsional (fitur scan/foto AI):
+# numpy
+# opencv-python
+# anthropic

@@ -1,0 +1,55 @@
+POS UMKM BULO JAYA — katalog 200 barang
+========================================
+
+APA YANG BERUBAH
+1. app.py (satu-satunya kode yang diubah, hanya penambahan):
+   - Daftar barang baru SEED_TAMBAHAN + fungsi seed_tambahan() = barang 101–200 (60 barang kelontong + 40 voucher internet),
+     nama & kategori sama persis dengan katalog_200_produk_bulo_jaya.csv.
+   - Fungsi pasang_katalog_200() dipanggil dari init_db() sekali jalan: menambah barang 101–200 ke database.
+     Barang lama, stok, harga, transaksi, jurnal TIDAK diubah. Barang aktif yang namanya sudah sama tidak diduplikasi.
+     Kode barang BJ101–BJ200 (bila kode sudah dipakai barang lain, diberi akhiran T). Sub-akun persediaan 102.NNN & kategori baru
+     dibuat otomatis oleh seed_sub_akun(). Cadangan database dibuat otomatis: bulojaya_pos.db.backup_sebelum_katalog_200.
+   - Kategori baru "Pulsa & Paket Data" (warna kartu & urutan kategori).
+   - MAPPING_CSV kini membaca katalog_200_produk_bulo_jaya.csv (bila tidak ada, memakai mapping_katalog_bulo_jaya_100.csv lama).
+2. Gambar: gambar_katalog/ berisi 122 file bernama sesuai kolom "Nama File Standar" di CSV.
+
+HARGA & STOK 101–200 = PERKIRAAN (tidak ada di CSV)
+Harga jual eceran, modal (±82% harga jual; voucher ±94%), grosir (5–10% lebih murah; voucher tanpa grosir) dan stok awal contoh
+diisi perkiraan. Voucher memakai harga dasar per GB × pengali provider. Ubah di Stok > Kelola Barang sesuai harga sebenarnya.
+
+CARA PAKAI
+1. Hentikan aplikasi. Salin ke folder aplikasi lama (satu folder dengan bulojaya_pos.db), timpa bila diminta:
+   app.py, katalog_200_produk_bulo_jaya.csv, dan folder gambar_katalog/.
+2. streamlit run app.py -> 200 barang muncul, gambar terpasang otomatis. Cek di Stok > Foto Katalog > "Status gambar katalog".
+3. Foto yang kamu unggah sendiri tidak ditimpa.
+
+HASIL GAMBAR (122 dari 200 barang)
+- Barang 1–100  : 73 dari lembar katalog, 27 belum (gambar kartun bawaan): 27, 28, 29, 34, 35, 38, 39, 40, 43, 45, 46, 47, 51, 52, 60, 61, 62, 63, 67, 73, 75, 77, 78, 81, 90, 92, 95
+- Barang 101–160: 9 dari lembar katalog, 51 belum: 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 113, 114, 115, 116, 117, 118, 119, 120, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 141, 142, 143, 144, 145, 146, 147, 148, 149, 153, 155, 156, 157, 158, 159, 160
+- Voucher 161–200: 40 kartu voucher buatan otomatis (warna per provider, tanpa logo resmi, tanpa kode/PIN) — bukan dari lembar katalog.
+
+GAMBAR "MIRIP" / WAKIL (17) — boleh hapus filenya supaya kembali ke gambar kartun
+  16. Saus Tomat Sachet — Sasa Sambal dipakai sebagai wakil saus sachet
+  23. Mi Kuah Soto — Supermi; varian soto tidak terbaca
+  24. Mi Kuah Kari — Sedaap; varian kari tidak terbaca
+  26. Mi Instan Premium — Mi cup (Pop Mie) sebagai wakil mi premium
+  30. Susu Kental Manis Kaleng — Bear Brand kaleng sebagai wakil susu kental manis kaleng
+  50. Minuman Cokelat UHT — Indomilk UHT; rasa cokelat tidak terbaca
+  55. Minuman Serbuk Mangga — NutriSari dipakai ulang sebagai gambar wakil
+  56. Minuman Serbuk Jambu — NutriSari dipakai ulang sebagai gambar wakil
+  57. Minuman Serbuk Sirsak — NutriSari dipakai ulang sebagai gambar wakil
+  58. Minuman Serbuk Anggur — NutriSari dipakai ulang sebagai gambar wakil
+  59. Minuman Serbuk Melon — NutriSari dipakai ulang sebagai gambar wakil
+  64. Snack Jagung — Taro (snack jagung tidak ada di gambar)
+  72. Permen Buah — Mentos dipakai ulang
+  86. Sabun Cuci Piring Botol — Mama Lemon kemasan pouch (bukan botol)
+  112. Kecap Asin Botol — Botol kecap lain dipakai sebagai wakil kecap asin
+  139. Sirup Melon — Marjan botol hijau dipakai ulang sebagai wakil sirup melon
+  151. Nugget Ayam Kemasan — Chicken burger/nugget kemasan beku
+
+CATATAN
+- Gambar lembar katalog beresolusi kecil (±100–150 px per produk), jadi agak lembut bila ditampilkan besar.
+- laporan_pemetaan_gambar.csv = tiap kotak lembar dipasang ke barang apa. PRATINJAU_*.png = tampilan hasil.
+- PENGUJIAN: app.py dijalankan tanpa tampilan (Streamlit diganti stub) pada database baru dan database lama (100 barang + data berjalan):
+  hasil 200 barang aktif, 200 sub-akun persediaan, 122 gambar katalog terpasang, stok/barang lama utuh, aman dijalankan berulang.
+  Tampilan Streamlit sebenarnya (halaman kasir/stok) belum dicoba di sini; cek langsung setelah dijalankan.
